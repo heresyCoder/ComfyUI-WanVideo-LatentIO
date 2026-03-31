@@ -1,7 +1,7 @@
 [project]
-name = "ComfyUI-WanVideo-LatentIO"
-description = "Save and load Wan video latents"
-version = "1.0.0"
+name = "LatentIO"
+description = "Save and load image and video latents"
+version = "1.1.0"
 license = {file = "LICENSE"}
 
 [project.urls]
@@ -10,6 +10,6 @@ Repository = "https://github.com/heresyCoder/ComfyUI-WanVideo-LatentIO"
 
 [tool.comfy]
 PublisherId = "heresycoder"
-DisplayName = "ComfyUI-WanVideo-LatentIO"
+DisplayName = "ComfyUI-LatentIO"
 
 Icon = ""

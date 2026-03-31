@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(xargs grep:*)",
+      "Bash(find g:AIComfyUI_WinPortComfyUIcomfy_api -name *latent* -type f)",
+      "Bash(find /g/AI/ComfyUI_WinPort/ComfyUI -type f -name *ltx* -o -name *LTX*)",
+      "Bash(find /g/AI/ComfyUI_WinPort/ComfyUI -type f -name *.py -exec grep -l \"EmptyLatent\\\\|EmptyWan\\\\|EmptyLTXV\" {})",
+      "Bash(2)"
+    ]
+  }
+}
