@@ -54,11 +54,11 @@ To use in LOOP nodes plug the filename output in the closing loop node
 
         # Handle filename conflicts
         base_path = os.path.join(save_dir, filename)
-        full_path = f"{base_path}.safetensors"
+        full_path = f"{base_path}_00001.safetensors"
 
         counter = 1
         while os.path.exists(full_path):
-            full_path = f"{base_path}_{counter:03d}.safetensors"
+            full_path = f"{base_path}_{counter:05d}.safetensors"
             counter += 1
         
         try:
@@ -69,7 +69,8 @@ To use in LOOP nodes plug the filename output in the closing loop node
             
             for key, value in latent.items():
                 if isinstance(value, torch.Tensor):
-                    tensors[key] = value
+                    # safetensors requires contiguous memory layout; clone only if needed
+                    tensors[key] = value.contiguous() if not value.is_contiguous() else value
                 else:
                     metadata[key] = str(value)
             
